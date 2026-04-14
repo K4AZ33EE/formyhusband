@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡For my pretty boy! 🪸</title>
+<link href="https://fonts.googleapis.com/css2?family=Nerko+One&family=Spicy+Rice&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Spicy+Rice&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: linear-gradient(180deg, #0a3d6b 0%, #0d5a8a 35%, #1280b0 65%, #1a9fc8 100%);
+    min-height: 100vh;
+    font-family: 'Nunito', sans-serif;
+    overflow-x: hidden;
+    color: #fff;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='24'%3E🦭%3C/text%3E%3C/svg%3E") 4 4, auto;
+  }
+
+  /* FONDO MARINO */
+  .ocean-bg {
+    position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+  }
+
+  /* Burbujas */
+  .bubble {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.06);
+    animation: rise linear infinite;
+  }
+  @keyframes rise {
+    0%   { transform: translateY(100vh) scale(0.5); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 0.6; }
+    100% { transform: translateY(-120px) scale(1); opacity: 0; }
+  }
+
+  /* Olas superiores */
+  .wave-top {
+    position: fixed; top: 0; left: 0; width: 100%; height: 80px;
+    background: linear-gradient(to bottom, rgba(10,30,60,0.6), transparent);
+    z-index: 1; pointer-events: none;
+  }
+
+  /* Fondo de arena */
+  .sand {
+    position: fixed; bottom: 0; left: 0; width: 100%; height: 90px;
+    background: linear-gradient(to top, #c4913a 0%, #d9a84e 40%, transparent 100%);
+    z-index: 0; pointer-events: none;
+    border-radius: 60% 60% 0 0 / 20px 20px 0 0;
+  }
+  .sand::before {
+    content: '🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊';
+    position: absolute; top: -22px; left: 0; width: 200%;
+    font-size: 1.6rem; letter-spacing: -4px;
+    animation: wave-scroll 6s linear infinite;
+  }
+  @keyframes wave-scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* Focas flotantes decorativas */
+  .deco-seal {
+    position: fixed;
+    font-size: 2.4rem;
+    animation: float-seal ease-in-out infinite;
+    z-index: 1; pointer-events: none; opacity: 0.55;
+  }
+  @keyframes float-seal {
+    0%,100% { transform: translateY(0) rotate(-5deg); }
+    50%      { transform: translateY(-18px) rotate(5deg); }
+  }
+
+  .wrapper {
+    position: relative; z-index: 2;
+    max-width: 900px; margin: 0 auto;
+    padding: 40px 20px 130px;
+    font-family: 'Nerko One', cursive;
+    text-size-adjust: 50px;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center; margin-bottom: 50px;
+  }
+
+  .header .big-seal {
+    font-size: 5rem;
+    display: block; margin-bottom: 10px;
+    animation: bounce 1.8s ease-in-out infinite;
+    filter: drop-shadow(0 6px 16px rgba(0,0,0,0.4));
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateY(0) scale(1); }
+    40%      { transform: translateY(-16px) scale(1.05); }
+    60%      { transform: translateY(-10px) scale(1.02); }
+  }
+
+  .header h1 {
+    font-family: 'Nerko One', cursive;
+    font-size: clamp(2.4rem, 7vw, 4.2rem);
+    color: #fff;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.4), 0 0 40px rgba(100,220,255,0.3);
+    line-height: 1.1;
+    margin-bottom: 14px;
+  }
+  .header h1 span { color: #ffd166; }
+
+  .header .desc {
+    font-size: 1.1rem; font-weight: 300;
+    color: rgba(255,255,255,0.8); max-width: 440px;
+    margin: 0 auto; line-height: 1.65;
+  }
+
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    backdrop-filter: blur(8px);
+    border-radius: 30px;
+    padding: 6px 20px; font-size: 0.8rem;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: #a8e6ff; margin-bottom: 14px;
+  }
+
+  /* DADO */
+  .dice-section {
+    display: flex; flex-direction: column;
+    align-items: center; margin-bottom: 60px;
+  }
+
+  .dice-container {
+    perspective: 700px; margin-bottom: 28px;
+    filter: drop-shadow(0 16px 40px rgba(0,0,0,0.5));
+  }
+
+  .dice {
+    width: 120px; height: 120px;
+    position: relative; transform-style: preserve-3d;
+    cursor: pointer;
+  }
+  .dice.rolling {
+    animation: roll 1.2s cubic-bezier(.17,.67,.34,1.2) forwards;
+  }
+  @keyframes roll {
+    0%   { transform: rotateX(0) rotateY(0) rotateZ(0); }
+    25%  { transform: rotateX(360deg) rotateY(180deg) rotateZ(90deg); }
+    60%  { transform: rotateX(720deg) rotateY(540deg) rotateZ(270deg); }
+    100% { transform: rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(0deg); }
+  }
+
+  .face {
+    position: absolute; width: 120px; height: 120px;
+    background: linear-gradient(135deg, #ffffff 0%, #d0eeff 100%);
+    border-radius: 22px;
+    display: flex; align-items: center; justify-content: center;
+    backface-visibility: hidden;
+    border: 3px solid rgba(255,255,255,0.9);
+    box-shadow: inset 0 2px 8px rgba(0,100,180,0.15);
+  }
+  .dot {
+    width: 15px; height: 15px;
+    background: #214462;
+    border-radius: 50%;
+    justify-self: center; align-self: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  }
+  .face-1 { transform: translateZ(60px); }
+  .face-6 { transform: rotateY(180deg) translateZ(60px); }
+  .face-2 { transform: rotateY(-90deg) translateZ(60px); }
+  .face-5 { transform: rotateY(90deg) translateZ(60px); }
+  .face-3 { transform: rotateX(90deg) translateZ(60px); }
+  .face-4 { transform: rotateX(-90deg) translateZ(60px); }
+
+  /* BOTÓN */
+  .btn-roll {
+    background: linear-gradient(135deg, #edd18f, #eea41b);
+    color: #1f5685; border: none;
+    padding: 18px 50px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.3rem; letter-spacing: 1px;
+    border-radius: 60px; cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 8px 0 #d7960b, 0 12px 30px rgba(0,0,0,0.35);
+    position: relative; overflow: hidden;
+  }
+  .btn-roll:hover:not(:disabled) {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 0 #b07800, 0 18px 36px rgba(0,0,0,0.4);
+  }
+  .btn-roll:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow: 0 4px 0 #b07800, 0 6px 20px rgba(0,0,0,0.3);
+  }
+  .btn-roll:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .result-text {
+    margin-top: 20px; font-size: 1.3rem; font-weight: 700;
+    color: #ffd166; min-height: 36px; text-align: center;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+    transition: opacity 0.4s;
+  }
+
+  /* CARTAS */
+  .cards-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.8rem; text-align: center;
+    color: #fff; margin-bottom: 30px;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+  }
+
+  .cards-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  }
+  @media (max-width: 600px) { .cards-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  .card { aspect-ratio: 2/3; position: relative; border-radius: 20px; perspective: 900px; }
+  .card-inner {
+    width: 100%; height: 100%;
+    position: relative; transform-style: preserve-3d;
+    transition: transform 0.9s cubic-bezier(.4,0,.2,1);
+    border-radius: 20px;
+  }
+  .card.unlocked .card-inner { transform: rotateY(180deg); }
+
+  .card-front, .card-back {
+    position: absolute; inset: 0; border-radius: 20px;
+    backface-visibility: hidden;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 18px 14px; text-align: center;
+  }
+
+  /* Frente — carta de agua */
+  .card-front {
+    background: linear-gradient(160deg, #0e4a7a, #0a2f55);
+    border: 2px solid rgba(255,255,255,0.2);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.1);
+  }
+  .card-front::after {
+    content: '';
+    position: absolute; inset: 0; border-radius: 20px;
+    background: radial-gradient(ellipse at 30% 20%, rgba(100,200,255,0.08), transparent 60%);
+    pointer-events: none;
+  }
+  .card-front .lock-emoji { font-size: 2rem; margin-bottom: 8px; opacity: 0.6; }
+  .card-front .card-num {
+    font-family: 'Fredoka One', cursive;
+    font-size: 3.2rem; color: rgba(255,255,255,0.2); line-height: 1;
+  }
+  .card-front .card-num-label {
+    font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase;
+    color: rgba(255,255,255,0.25); margin-top: 4px;
+  }
+
+  /* Reverso — carta revelada */
+  .card-back {
+    background: linear-gradient(160deg, #ffffff 0%, #e8f6ff 100%);
+    transform: rotateY(180deg);
+    border: 3px solid #ffd166;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4), 0 0 0 6px rgba(255,209,102,0.2);
+    color: #0a3d6b;
+  }
+  .card-back .card-emoji { font-size: 2.6rem; margin-bottom: 8px; animation: pop-in 0.5s ease forwards; }
+  .card-back .card-title {
+    font-family: 'Spicy Rice', cursive; font-size: 1rem; text-size-adjust: 20px;
+    color: #0a3d6b; margin-bottom: 8px; line-height: 1.2;
+  }
+  .card-back .card-msg {
+    font-size: 0.78rem; line-height: 1.5;
+    color: #1a4a6b; font-weight: 400;
+    text-size-adjust: 40px;
+  }
+  .card-back .seal-stamp {
+    position: absolute; bottom: 8px; right: 10px;
+    font-size: 1.2rem; opacity: 0.7;
+  }
+  .card.unlocked .card-back::before {
+    content: ''; position: absolute; top: -50%; left: -60%;
+    width: 40%; height: 200%;
+    background: linear-gradient(105deg, transparent, rgba(255,255,255,0.5), transparent);
+    transform: skewX(-20deg);
+    animation: shimmer 1.5s 0.6s ease forwards;
+  }
+
+  @keyframes pop-in { 0%{transform:scale(0) rotate(-10deg)} 70%{transform:scale(1.2) rotate(3deg)} 100%{transform:scale(1) rotate(0)} }
+  @keyframes shimmer { 0%{left:-60%} 100%{left:160%} }
+
+  /* CONTADOR */
+  .score-bar {
+    display: flex; justify-content: center; gap: 10px;
+    margin-top: 40px; flex-wrap: wrap;
+  }
+  .score-seal {
+    font-size: 1.6rem; opacity: 0.3;
+    transition: opacity 0.4s, transform 0.4s;
+  }
+  .score-seal.found { opacity: 1; animation: pop-in 0.5s ease; }
+
+  .footer {
+    text-align: center; margin-top: 50px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 0.9rem; letter-spacing: 2px;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* Cuadro emergente */
+  .popup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 400px;
+    background: linear-gradient(135deg, #ffffff, #d0eeff);
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    padding: 20px;
+    z-index: 10;
+    text-align: center;
+  }
+  .popup h2 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    color: #ffd700; /* Dorado */
+  }
+  .popup p {
+    font-size: 1rem;
+    color: #000; /* Negro */
+    margin-bottom: 10px;
+    font-family: 'Fredoka One', cursive;
+  }
+  .popup img {
+    max-width: 100%;
+    border-radius: 10px;
+    margin-bottom: 10px;
+  }
+  .popup button {
+    background: #1280b0;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+  .popup button:hover {
+    background: #0d5a8a;
+  }
+</style>
+</head>
+<body>
+
+<div class="ocean-bg" id="oceanBg"></div>
+<div class="wave-top"></div>
+<div class="sand"></div>
+
+<div class="wrapper">
+
+  <div class="header">
+    <div class="badge">✦ un pequeño detalle ✦</div>
+    <span class="big-seal">🦭</span>
+    <h1>¡Algo especial<br>para <span>ti</span>!</h1>
+    <p class="desc">Es bastante simple, amor. Lanza el dado para desbloquear cada cartita y poder leer lo que dice cada una. 🪼</p>
+  </div>
+
+  <div class="dice-section">
+    <div class="dice-container">
+      <div class="dice" id="dice">
+        <div class="face face-1">
+          <div style="display:grid;place-items:center;width:80px;height:80px;">
+            <div class="dot"></div>
+          </div>
+        </div>
+        <div class="face face-2">
+          <div style="display:grid;grid-template-columns:1fr 1fr;width:80px;height:80px;padding:10px;align-content:space-between;">
+            <div class="dot" style="align-self:start"></div>
+            <div class="dot" style="align-self:end"></div>
+          </div>
+        </div>
+        <div class="face face-3">
+          <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr 1fr;width:80px;height:80px;padding:10px;gap:4px;">
+            <div class="dot" style="align-self:start;grid-column:2"></div>
+            <div class="dot" style="grid-column:1;grid-row:2"></div>
+            <div class="dot" style="grid-column:2;grid-row:3;align-self:end"></div>
+          </div>
+        </div>
+        <div class="face face-4">
+          <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;width:80px;height:80px;padding:10px;gap:8px;">
+            <div class="dot"></div><div class="dot"></div>
+            <div class="dot"></div><div class="dot"></div>
+          </div>
+        </div>
+        <div class="face face-5">
+          <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr 1fr;width:80px;height:80px;padding:10px;gap:4px;">
+            <div class="dot"></div><div class="dot"></div>
+            <div class="dot" style="grid-column:1/3;justify-self:center"></div>
+            <div class="dot"></div><div class="dot"></div>
+          </div>
+        </div>
+        <div class="face face-6">
+          <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr 1fr;width:80px;height:80px;padding:10px;gap:4px;">
+            <div class="dot"></div><div class="dot"></div>
+            <div class="dot"></div><div class="dot"></div>
+            <div class="dot"></div><div class="dot"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="btn-roll" id="rollBtn" onclick="rollDice()"> ¡Lanza el dado!</button>
+    <p class="result-text" id="resultText"></p>
+  </div>
+
+  <p class="cards-title">¡ Seis cartas !</p>
+  <div class="cards-grid" id="cardsGrid"></div>
+
+  <div class="score-bar" id="scoreBar"></div>
+  <div class="footer">Aunque tal vez no sea el mejor regalo o el más original, es uno muy especial y hecho con demasiado amor</div>
+</div>
+
+<div class="popup" id="popup">
+  <h2>Lo completaste, amor! </h2>
+  <p id="popupText">En estos 6 meses que hemos pasado juntos, hemos pasado por demasiadas emociones, muchos momentos hermosos y nos hemos estado entendiendo como personas siempre yy solucionando cualquier problema o malentendido que ocurriera, amor. Te amo demasiado y desde el primer mes puedo decir completamente seguro que es contigo con quien quiero formar mi futuro, con quien quiero tener hijos, tener momentos hermosos, tener noches intimas, tener citas, pasar todos mis años contigo hasta que mi corazón deje de later, pero no por eso te dejare de amar ya que te amo con todo mi alma, así podre amarte en esta y en todas mis siguientes vidas, amor. YY MIRA, AMOR, NUESTRO PRIMER TE AMO NYEHEHEHEH</p>
+  <img src="Nuestro primer te amo.png" alt="Celebration">
+  <button onclick="closePopup()">Cerrar</button>
+</div>
+
+<script>
+  const cards = [
+    { emoji: "🦭", title: "Carta 1 · Primer mes",         message: "Nuestro primer mes juntos fue increible, pues recuerdo lo ilusionado que estaba y sigo estando de estar a tu lado que hasta ya buscaba apartamentos para mudarnos pronto..." },
+    { emoji: "🦭", title: "Carta 2 · Segundo mes",  message: "Nuestro segundo mes fue increiblemente especial, hemos hecho tantos recuerdos juntos y si no mal recuerdo aqui empezamos las llamadas, cielito mio" },
+    { emoji: "🦭", title: "Carta 3 · Tercer mes",  message: "El tercer mes fue bastante bonito apesar de que me la pase enfermo... Nos cuidamos mutuamente y nunca nos hemos dejado de elegir" },
+    { emoji: "🦭", title: "Carta 4 · Cuarto mes", message: "En nuestro cuarto mes juntitos, hemos empezado a ocuparnos cada uno con sus cositas, pero eso jamas hizo que dejaramos de amarnos y siempre estuvimos el uno para el otro, y también vimos como seria nuestra boda... Jamas olvidare la emocion con la que lo eligiamos, maramor" },
+    { emoji: "🦭", title: "Carta 5 · Quinto mes",   message: "Diria que en nuestro quinto mes fue uno donde apenas pasamos tiempito juntitos, pero nos hemos demostrado todo el amor que nos tenemos y que nosotros podemos contra todo" },
+    { emoji: "🦭", title: "Carta 6 · Sexto mes",    message: "En nuestro sexto mes juntitos, diria que vamos avanzando cada vez más y más como pareja, cuidandonos mutuamente y entendiendonos ala perfección. Te amo, cielito mio. No puedo esperar a cumplir más meses contigo" }
+  ];
+
+  const faceRotations = { 1:{rx:0,ry:0}, 2:{rx:0,ry:90}, 3:{rx:-90,ry:0}, 4:{rx:90,ry:0}, 5:{rx:0,ry:-90}, 6:{rx:0,ry:180} };
+  let rolling = false;
+  const found = new Set();
+
+  // Generar cartas
+  const grid = document.getElementById('cardsGrid');
+  const scoreBar = document.getElementById('scoreBar');
+  cards.forEach((c, i) => {
+    const n = i + 1;
+    const el = document.createElement('div');
+    el.className = 'card'; el.id = `card-${n}`;
+    el.innerHTML = `<div class="card-inner">
+      <div class="card-front">
+        <div class="lock-emoji">🔒</div>
+        <div class="card-num">${n}</div>
+        <div class="card-num-label">carta</div>
+      </div>
+      <div class="card-back">
+        <div class="card-emoji">${c.emoji}</div>
+        <div class="card-title">${c.title}</div>
+        <div class="card-msg">${c.message}</div>
+        <div class="seal-stamp">🦭</div>
+      </div></div>`;
+    grid.appendChild(el);
+
+    // Contador de focas
+    const seal = document.createElement('div');
+    seal.className = 'score-seal'; seal.id = `seal-${n}`;
+    seal.textContent = '🦭';
+    scoreBar.appendChild(seal);
+  });
+
+  function rollDice() {
+    if (rolling) return;
+    rolling = true;
+    const btn = document.getElementById('rollBtn');
+    const rt = document.getElementById('resultText');
+    btn.disabled = true; rt.style.opacity = 0;
+    const n = Math.floor(Math.random() * 6) + 1;
+    const rot = faceRotations[n];
+    const dice = document.getElementById('dice');
+    dice.style.setProperty('--rx', rot.rx + 'deg');
+    dice.style.setProperty('--ry', rot.ry + 'deg');
+    dice.classList.remove('rolling'); void dice.offsetWidth; dice.classList.add('rolling');
+    setTimeout(() => {
+      rolling = false;
+      rt.textContent = ` ¡Sacaste un ${n}! ¡Mira tu carta!`;
+      rt.style.opacity = 1;
+      setTimeout(() => {
+        const card = document.getElementById(`card-${n}`);
+        card.classList.add('unlocked');
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (!found.has(n)) {
+          found.add(n);
+          document.getElementById(`seal-${n}`).classList.add('found');
+        }
+      }, 400);
+      btn.disabled = false;
+      btn.textContent = found.size === 6 ? '🎉 ¡Las encontraste todas!' : '🎲 ¡Volver a lanzar!';
+    }, 1400);
+  }
+
+  // Burbujas
+  const ocean = document.getElementById('oceanBg');
+  for (let i = 0; i < 25; i++) {
+    const b = document.createElement('div');
+    b.className = 'bubble';
+    const s = (8 + Math.random() * 40) + 'px';
+    b.style.cssText = `width:${s};height:${s};left:${Math.random()*100}%;
+      animation-duration:${8+Math.random()*16}s;animation-delay:${Math.random()*10}s;`;
+    ocean.appendChild(b);
+  }
+
+  // Focas decorativas
+  const sealPositions = [
+    { left: '3%',  top: '20%', dur: '4s',   delay: '0s'   },
+    { right: '4%', top: '35%', dur: '5s',   delay: '1.2s' },
+    { left: '6%',  top: '60%', dur: '3.5s', delay: '0.5s' },
+    { right: '2%', top: '70%', dur: '4.5s', delay: '2s'   },
+  ];
+  sealPositions.forEach(pos => {
+    const s = document.createElement('div');
+    s.className = 'deco-seal'; s.textContent = '🪼';
+    Object.assign(s.style, pos);
+    s.style.animationDuration = pos.dur;
+    s.style.animationDelay = pos.delay;
+    document.body.appendChild(s);
+  });
+
+  function showPopup() {
+    document.getElementById('popup').style.display = 'block';
+  }
+
+  function closePopup() {
+    document.getElementById('popup').style.display = 'none';
+  }
+
+  // Modificar el botón cuando todas las cartas estén desbloqueadas
+  const originalRollDice = rollDice;
+  rollDice = function() {
+    originalRollDice();
+    if (found.size === 6) {
+      setTimeout(showPopup, 1500); // Mostrar el cuadro después de desbloquear todo
+    }
+  };
+</script>
+</body>
+</html>
